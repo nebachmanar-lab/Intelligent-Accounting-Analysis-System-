@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyCompta</title>
+    <link rel="stylesheet" href="/static/style.css?v=20260322a">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">EasyCompta</div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" onclick="showPage('factures'); return false;">Factures</a></li>
+                    <li><a href="#" class="nav-link" onclick="showPage('releves'); return false;">Relev&eacute;s</a></li>
+                    <li><a href="#" class="nav-link" onclick="showPage('anomalies'); return false;">Anomalies</a></li>
+                    <li><a href="#" class="nav-link" onclick="showPage('rapports'); return false;">Rapports</a></li>
+                    <li id="auth-nav-slot"><a href="/auth" class="nav-link">Connexion</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="factures" class="page active">
+            <div class="page-header page-header-with-action">
+                <h1>Factures</h1>
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="document.getElementById('invoice-upload').click()">
+                        T&eacute;l&eacute;charger Facture
+                    </button>
+                    <button class="btn btn-danger" id="bulk-delete-invoices" type="button" disabled hidden>
+                        Supprimer la s&eacute;lection
+                    </button>
+                    <input type="file" id="invoice-upload" accept=".pdf,.png,.jpg,.jpeg" style="display:none;">
+                </div>
+            </div>
+            <div class="bulk-selection-summary" id="bulk-summary-invoices" hidden>0 facture s&eacute;lectionn&eacute;e</div>
+            <div class="table-container">
+                <table id="invoices-table">
+                    <thead>
+                        <tr>
+                            <th class="selection-column" hidden>
+                                <input type="checkbox" id="select-all-invoices" aria-label="S&eacute;lectionner toutes les factures" hidden>
+                            </th>
+                            <th>Date</th><th>N&deg; Facture</th><th>Client</th><th>Fournisseur</th>
+                            <th>Type</th><th>HT</th><th>TVA</th><th>TTC</th><th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="releves" class="page">
+            <div class="page-header page-header-with-action">
+                <h1>Relev&eacute;s Bancaires</h1>
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="document.getElementById('statement-upload').click()">
+                        T&eacute;l&eacute;charger Relev&eacute;
+                    </button>
+                    <button class="btn btn-danger" id="bulk-delete-statements" type="button" disabled hidden>
+                        Supprimer la s&eacute;lection
+                    </button>
+                    <input type="file" id="statement-upload" accept=".pdf,.png,.jpg,.jpeg" style="display:none;">
+                </div>
+            </div>
+            <div class="bulk-selection-summary" id="bulk-summary-statements" hidden>0 relev&eacute; s&eacute;lectionn&eacute;</div>
+            <div class="table-container">
+                <table id="statements-table">
+                    <thead>
+                        <tr>
+                            <th class="selection-column" hidden>
+                                <input type="checkbox" id="select-all-statements" aria-label="S&eacute;lectionner tous les relev&eacute;s" hidden>
+                            </th>
+                            <th>Date</th><th>Libell&eacute; / Description</th><th>D&eacute;bit</th><th>Cr&eacute;dit</th>
+                            <th>Solde</th><th>Type</th><th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="anomalies" class="page">
+            <div class="page-header page-header-with-action">
+                <h1>Anomalies D&eacute;tect&eacute;es</h1>
+                <div class="page-actions">
+                    <button class="btn btn-danger" id="bulk-delete-anomalies" type="button" disabled hidden>
+                        Supprimer la s&eacute;lection
+                    </button>
+                </div>
+            </div>
+            <div class="bulk-selection-summary" id="bulk-summary-anomalies" hidden>0 anomalie s&eacute;lectionn&eacute;e</div>
+            <div class="table-container">
+                <table id="anomalies-table">
+                    <thead>
+                        <tr>
+                            <th class="selection-column" hidden>
+                                <input type="checkbox" id="select-all-anomalies" aria-label="S&eacute;lectionner toutes les anomalies" hidden>
+                            </th>
+                            <th>Type</th><th>ID</th><th>Description</th><th>Date</th><th>Statut</th><th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="rapports" class="page">
+            <div class="page-header">
+                <h1>Rapports</h1>
+            </div>
+            <div class="period-selector">
+                <div>
+                    <label for="stats-month">Mois</label>
+                    <select id="stats-month" class="form-control">
+                        <option value="1">Janvier</option>
+                        <option value="2">F&eacute;vrier</option>
+                        <option value="3">Mars</option>
+                        <option value="4">Avril</option>
+                        <option value="5">Mai</option>
+                        <option value="6">Juin</option>
+                        <option value="7">Juillet</option>
+                        <option value="8">Ao&ucirc;t</option>
+                        <option value="9">Septembre</option>
+                        <option value="10">Octobre</option>
+                        <option value="11">Novembre</option>
+                        <option value="12">D&eacute;cembre</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="stats-year">Ann&eacute;e</label>
+                    <select id="stats-year" class="form-control">
+                        <option value="2023">2023</option>
+                        <option value="2024" selected>2024</option>
+                        <option value="2025">2025</option>
+                        <option value="2026">2026</option>
+                    </select>
+                </div>
+                <div class="period-selector-action">
+                    <button id="apply-stats-filter" class="btn btn-primary">
+                        Afficher
+                    </button>
+                </div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card"><h3>Factures</h3><div class="value" id="stat-invoice-count">0</div></div>
+                <div class="stat-card"><h3>Relev&eacute;s</h3><div class="value" id="stat-statement-count">0</div></div>
+                <div class="stat-card"><h3>Total HT</h3><div class="value" id="stat-total-ht">0 DH</div></div>
+                <div class="stat-card"><h3>Total TVA</h3><div class="value" id="stat-total-tva">0 DH</div></div>
+                <div class="stat-card"><h3>Total TTC</h3><div class="value" id="stat-total-ttc">0 DH</div></div>
+                <div class="stat-card"><h3>Total D&eacute;bit</h3><div class="value" id="stat-total-debit">0 DH</div></div>
+                <div class="stat-card"><h3>Total Cr&eacute;dit</h3><div class="value" id="stat-total-credit">0 DH</div></div>
+                <div class="stat-card"><h3>Anomalies</h3><div class="value" id="stat-anomaly-count">0</div></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
